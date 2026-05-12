@@ -482,6 +482,16 @@ ${d.recommandation_pharmacie}`;
 document.getElementById('addressInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') analyze();
 });
+
+// Auto-remplissage et lancement depuis paramètre URL
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const adresse = params.get('adresse');
+  if (adresse) {
+    document.getElementById('addressInput').value = decodeURIComponent(adresse);
+    setTimeout(() => analyze(), 500);
+  }
+})();
 </script>
 </body>
 </html>
